@@ -1,0 +1,18 @@
+[package]
+name = "rhai-scraper"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT OR Apache-2.0"
+authors = ["Liangdi <wu@liangdi.me>"]
+description = "CSS-selector HTML parsing package for the rhai scripting language: jsoup-style select over html5ever, plus a rhai-free Rust core"
+repository = "https://github.com/ferrole/rhai-scraper"
+readme = "README.md"
+keywords = ["rhai", "html", "css-selector", "scraping", "parser"]
+categories = ["parser-implementations", "text-processing"]
+
+[dependencies]
+rhai = { version = "1", features = ["metadata"] }
+# `deterministic`: Attributes 用 IndexMap 保存，属性保持文档顺序
+#（默认 HashMap 连迭代顺序都不稳定，`Selection.attrs` 的顺序保证就没了）。
+scraper = { version = "0.20", features = ["deterministic"] }
